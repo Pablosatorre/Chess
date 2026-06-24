@@ -1,0 +1,798 @@
+/* ── Fonts - JetBrains Mono NL, embedded via TTF (inlined as base64 by Vite) ── */
+/* Regular covers 400–500 weights; Bold covers 700–900. No external requests.    */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMonoNL-Regular.ttf') format('truetype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMonoNL-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Root overlay - transparent, full screen ── */
+.nui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Shared panel card ── */
+.panel {
+  background: rgba(9, 11, 17, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 26px;
+  pointer-events: all;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 20px 60px rgba(0, 0, 0, 0.85);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOBBY
+───────────────────────────────────────────────────────────────────────────── */
+
+.lobby-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+}
+
+.lobby-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lobby-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f1f5f9;
+  text-transform: uppercase;
+}
+
+/* ── SVG Piece images (cburnett set) ── */
+.piece { display: inline-block; vertical-align: middle; user-select: none; }
+/* Black pieces are near-black on the SVG; a light drop-shadow keeps them visible */
+.piece-dark {
+  filter: drop-shadow(0.6px 0 0 #cbd5e1) drop-shadow(-0.6px 0 0 #cbd5e1)
+          drop-shadow(0 0.6px 0 #cbd5e1) drop-shadow(0 -0.6px 0 #cbd5e1);
+}
+.piece-light { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+
+/* Size variants */
+.lobby-piece  { width: 30px; height: 30px; }
+.mode-piece   { width: 22px; height: 22px; }
+.chip-piece   { width: 20px; height: 20px; flex-shrink: 0; }
+.recent-piece { width: 14px; height: 14px; flex-shrink: 0; }
+.cap-piece-img { width: 15px; height: 15px; }
+.promo-piece  { width: 40px; height: 40px; }
+.result-piece { width: 52px; height: 52px; }
+
+/* Mode buttons */
+.lobby-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mode-btn.active {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+.mode-icon {
+  flex-shrink: 0;
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  display: block;
+  letter-spacing: 0.02em;
+}
+
+.mode-sub {
+  font-size: 11px;
+  color: #475569;
+  display: block;
+  margin-top: 2px;
+}
+
+/* AI difficulty segmented control */
+.ai-difficulty {
+  margin-bottom: 18px;
+}
+
+.difficulty-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.segmented {
+  display: flex;
+  gap: 4px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 9px 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.04em;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.seg-btn.active {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.42);
+  color: #60a5fa;
+}
+
+.seg-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+}
+
+/* ── Bet Panel ── */
+.bet-panel {
+  margin-bottom: 18px;
+}
+
+.bet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.04em;
+  text-align: left;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.bet-toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #64748b;
+}
+
+.bet-toggle.active {
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.28);
+  border-radius: 6px 6px 0 0;
+  color: #fbbf24;
+}
+
+.bet-toggle-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.bet-body {
+  background: rgba(251, 191, 36, 0.04);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bet-presets {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.bet-preset {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.03em;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.bet-preset.active {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+}
+
+.bet-preset:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+.bet-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bet-currency {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.bet-input {
+  flex: 1;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.bet-input:focus {
+  border-color: rgba(251, 191, 36, 0.40);
+}
+
+.bet-input.invalid {
+  border-color: rgba(239, 68, 68, 0.40);
+}
+
+.bet-input::-webkit-inner-spin-button,
+.bet-input::-webkit-outer-spin-button {
+  opacity: 0;
+}
+
+.bet-error {
+  font-size: 10px;
+  color: #ef4444;
+  letter-spacing: 0.02em;
+}
+
+.bet-accounts {
+  display: flex;
+  gap: 4px;
+}
+
+/* Action row */
+.lobby-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* ── Shared buttons ── */
+.btn-primary {
+  flex: 1;
+  padding: 12px;
+  background: #2563eb;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.12s;
+}
+
+.btn-primary:hover {
+  background: #3b82f6;
+}
+
+.btn-primary:disabled {
+  background: rgba(37, 99, 235, 0.2);
+  color: #334155;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.04em;
+  transition: background 0.12s, color 0.12s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #94a3b8;
+}
+
+.btn-ghost {
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  color: #334155;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.btn-ghost:hover {
+  color: #64748b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-ghost:disabled {
+  color: #1e293b;
+  border-color: rgba(255, 255, 255, 0.04);
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HUD  - pointer-events none, hangs from the top viewport edge.
+   One unified .hud-card panel: square top (flush with screen top), rounded
+   bottom. Players + turn status + captured pieces all live inside one box,
+   eliminating the border-radius corner-mismatch of the old two-panel layout.
+───────────────────────────────────────────────────────────────────────────── */
+
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Single cohesive card - no per-section borders, one radius at the bottom */
+.hud-card {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(6, 8, 14, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.hud-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+
+.hud-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.hud-player.align-right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* .color-chip / .chip-white / .chip-black removed - replaced by <Piece> SVG images */
+
+.player-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-center {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.turn-indicator {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.turn-indicator.my-turn {
+  color: #60a5fa;
+}
+
+.status-banner {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f59e0b;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.check-banner {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #f87171;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CAPTURED PIECES - inside .hud-card, separated by a hairline.
+   No separate panel, no extra border-radius - just part of the unified card.
+   FiveM CEF note: no backdrop-filter/blur anywhere in this UI (renders black).
+───────────────────────────────────────────────────────────────────────────── */
+
+.hud-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 20px 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cap-side {
+  min-width: 160px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-height: 16px;
+}
+
+.cap-side.align-right {
+  justify-content: flex-end;
+}
+
+/* Recent moves - center column, last two plies per side, under the turn line */
+.hud-recent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.recent-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 13px;
+}
+
+/* .recent-chip removed - replaced by .recent-piece size class on <Piece> */
+
+.recent-ply {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+}
+
+.cap-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* .cap-glyph removed - replaced by .cap-piece-img on <Piece> */
+
+.cap-count {
+  font-size: 9px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: -0.01em;
+}
+
+.cap-adv {
+  font-size: 9px;
+  font-weight: 800;
+  color: #60a5fa;
+  margin-left: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   OVERLAY CENTER - helper wrapper for modals
+───────────────────────────────────────────────────────────────────────────── */
+
+.overlay-center {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlay-center > .panel {
+  pointer-events: all;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PROMOTION PICKER
+───────────────────────────────────────────────────────────────────────────── */
+
+.promotion-panel {
+  width: 300px;
+}
+
+.promotion-panel h2 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.promotion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.promo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.promo-btn:hover {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* .promo-glyph removed - replaced by .promo-piece on <Piece> */
+
+.promo-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   RESULT SCREEN
+───────────────────────────────────────────────────────────────────────────── */
+
+.result-panel {
+  width: 340px;
+  text-align: center;
+}
+
+.result-panel.win {
+  border-color: rgba(34, 197, 94, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(34, 197, 94, 0.05) inset,
+    0 20px 60px rgba(0, 0, 0, 0.85);
+}
+
+.result-panel.lose {
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.result-panel.draw {
+  border-color: rgba(100, 116, 139, 0.28);
+}
+
+.result-glyph {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-headline {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.result-panel.win .result-headline {
+  color: #4ade80;
+}
+
+.result-panel.lose .result-headline {
+  color: #f87171;
+}
+
+.result-panel.draw .result-headline {
+  color: #94a3b8;
+}
+
+.result-subline {
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+
+.result-pot {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  background: rgba(251, 191, 36, 0.07);
+  border: 1px solid rgba(251, 191, 36, 0.18);
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.result-rematch {
+  flex: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MOVE LOG - right-side overlay, pointer-events none.
+   Shows last ~12 plies (6 full move pairs) in coordinate notation.
+   Vertically centered on the right edge of the viewport.
+───────────────────────────────────────────────────────────────────────────── */
+
+.movelog-panel {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 130px;
+  background: rgba(6, 8, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 8px 10px 10px;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.60);
+}
+
+.movelog-title {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #334155;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.movelog-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.movelog-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.movelog-num {
+  color: #334155;
+  font-weight: 700;
+  width: 16px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 9px;
+}
+
+.movelog-ply {
+  color: #64748b;
+  letter-spacing: 0.02em;
+  flex: 1;
+}
