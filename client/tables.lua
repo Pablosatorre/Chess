@@ -6,6 +6,8 @@ local blips <const> = {}  -- [tableId] = blipHandle
 
 local HYSTERESIS <const> = 5.0
 
+local MODEL_LOAD_TIMEOUT <const> = 10000  
+
 function Chess.Tables.getRendered(tableId)
     return rendered[tableId]
 end
@@ -14,10 +16,18 @@ function Chess.Tables.isRendered(tableId)
     return rendered[tableId] ~= nil
 end
 
+-- Returns the model hash once loaded, or nil if it can't be loaded.
 local function waitForModel(name)
     local hash = joaat(name)
+    if not IsModelValid(hash) or not IsModelInCdimage(hash) then
+        return nil
+    end
     RequestModel(hash)
+    local deadline = GetGameTimer() + MODEL_LOAD_TIMEOUT
     while not HasModelLoaded(hash) do
+        if GetGameTimer() > deadline then
+            return nil
+        end
         Wait(0)
     end
     return hash
@@ -28,6 +38,12 @@ local function spawnTable(tableId)
     local c = cfg.coords
 
     local tHash = waitForModel(Config.Models.table)
+    if not tHash then
+        if Config.Debug then
+            print(('[Chess] table %d spawn deferred table model not ready'):format(tableId))
+        end
+        return
+    end
     local tEnt = CreateObject(tHash, c.x, c.y, c.z, false, false, false)
     SetEntityHeading(tEnt, cfg.heading)
     local ok, gz = GetGroundZFor_3dCoord(c.x, c.y, c.z + 2.0, false)
@@ -41,6 +57,13 @@ local function spawnTable(tableId)
     -- Spawn near the table; AttachEntityToEntity repositions it immediately.
     -- Collision off so piece entities don't fight the board physics mesh.
     local bHash = waitForModel(Config.Models.board)
+    if not bHash then
+        if DoesEntityExist(tEnt) then DeleteObject(tEnt) end
+        if Config.Debug then
+            print(('[Chess] table %d spawn deferred -- board model not ready'):format(tableId))
+        end
+        return
+    end
     local attach = Config.Board.attach
     local bEnt = CreateObject(bHash, c.x, c.y, c.z + 1.0, false, false, false)
     SetEntityCollision(bEnt, false, false)
@@ -48,6 +71,14 @@ local function spawnTable(tableId)
     SetModelAsNoLongerNeeded(bHash)
 
     local cHash = waitForModel(Config.Models.chair)
+    if not cHash then
+        if DoesEntityExist(bEnt) then DeleteObject(bEnt) end
+        if DoesEntityExist(tEnt) then DeleteObject(tEnt) end
+        if Config.Debug then
+            print(('[Chess] table %d spawn deferred -- chair model not ready'):format(tableId))
+        end
+        return
+    end
     local chairs = {}
     for _, seat in ipairs(Config.Seats) do
         local wp = GetOffsetFromEntityInWorldCoords(tEnt, seat.offset.x, seat.offset.y, seat.offset.z)

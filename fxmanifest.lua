@@ -4,7 +4,7 @@ lua54 'yes'
 
 author 'Pablosatorre'
 description 'Chess - playable 3D chess on a real in-world board (PvP, AI, betting)'
-version '1.0.0'
+version '1.0.1'
 
 shared_scripts {
     'config.lua',

@@ -7,10 +7,20 @@ local _onBoard <const> = {}
 local _tray <const> = {}
 local _lifted <const> = {}
 
+local MODEL_LOAD_TIMEOUT <const> = 10000  
+
+-- Returns the model hash once loaded, or nil if it can't be loaded. See the matching
 local function waitForModel(name)
     local hash = joaat(name)
+    if not IsModelValid(hash) or not IsModelInCdimage(hash) then
+        return nil
+    end
     RequestModel(hash)
+    local deadline = GetGameTimer() + MODEL_LOAD_TIMEOUT
     while not HasModelLoaded(hash) do
+        if GetGameTimer() > deadline then
+            return nil
+        end
         Wait(0)
     end
     return hash
@@ -18,6 +28,7 @@ end
 
 local function spawnPiece(modelName, board)
     local hash = waitForModel(modelName)
+    if not hash then return nil end
     local pos = GetEntityCoords(board, true)
     local ent = CreateObject(hash, pos.x, pos.y, pos.z, false, false, false)
     if not ent or ent == 0 then SetModelAsNoLongerNeeded(hash); return nil end
